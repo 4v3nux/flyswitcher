@@ -1,0 +1,21 @@
+name: flyswitcher
+version: '2.1'
+author: Avenux
+website: https://modrinth.com/plugin/flyswitcher
+description: Turns fly on or off.
+main: ru.avenux.flyswitcher.FlySwitcher
+api-version: '1.14'
+commands:
+  flyon:
+    description: Turn fly on
+    usage: /flyon
+  flyoff:
+    description: Turn fly off
+    usage: /flyoff
+  survivalmode:
+    description: Go back to survival mode or get unstuck from fly
+    usage: /survivalmode
+permissions:
+  fly.avenux:
+    description: Allows /flyon, /flyoff and full /survivalmode
+    default: op
