@@ -1,0 +1,60 @@
+# FlySwitcher. After editing, run /flyreload.
+
+# Show short notices above the hotbar instead of in chat.
+use-action-bar: true
+
+# Worlds where flight from this plugin is blocked, for example: [arena, minigames]
+disabled-worlds: []
+
+# Warn this many seconds before temporary flight ends.
+warning-seconds: 10
+
+combat:
+  enabled: true
+  # Seconds without flight after a hit.
+  seconds: 10
+  # true: only hits from other players count. false: mobs count too.
+  players-only: true
+  # Also block flight for the player who attacks.
+  tag-attacker: true
+
+effects:
+  sound: true
+  sound-on: "entity.ender_dragon.flap"
+  sound-off: "entity.bat.takeoff"
+  particles: true
+  particle: CLOUD
+
+trail:
+  enabled: true
+  particle: END_ROD
+
+# Colors use &. An empty message "" is not shown.
+messages:
+  fly-on: "&aFly: ON"
+  fly-on-timed: "&aFly: ON &7({time})"
+  fly-off: "&cFly: OFF"
+  survival: "&aSurvival mode"
+  expired: "&cYour flight time is over"
+  warning: "&eFlight ends in {time}"
+  in-combat: "&cCombat: no flight for {time}"
+  combat-over: "&aCombat is over, you can fly again"
+  speed: "&aFly speed: {speed}"
+  speed-other: "&aFly speed of {player}: {speed}"
+  speed-usage: "&cUse: /flyspeed <1-10> [player]"
+  gave: "&aFlight turned on for {player}"
+  took: "&cFlight turned off for {player}"
+  status: "&2• {player} &f- fly: {status}&f, time: {time}, speed: {speed}"
+  list: "&aFlying players: &f{players}"
+  list-empty: "&7Nobody is flying right now."
+  reloaded: "&aConfig reloaded."
+  status-on: "&aON"
+  status-off: "&cOFF"
+  unlimited: "unlimited"
+  no-permission: "&cYou don't have permission to do this. If you get stuck in the fly, use /survivalmode."
+  players-only: "&cOnly players can use this command."
+  not-found: "&cPlayer {player} is not online."
+  bad-time: "&cWrong time. Examples: 30s, 10m, 2h, 1d, 1h30m"
+  world-disabled: "&cFlight is disabled in this world."
+  spectator: "&cYou can't turn off the fly in spectator mode. Use /survivalmode."
+  nothing-to-reset: "&cThere is nothing to reset."

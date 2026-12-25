@@ -8,6 +8,9 @@ plugins {
 }
 
 repositories {
+    maven {
+        url = uri("https://repo.extendedclip.com/releases/")
+    }
     mavenLocal()
     maven {
         url = uri("https://hub.spigotmc.org/nexus/content/repositories/snapshots/")
@@ -20,10 +23,11 @@ repositories {
 
 dependencies {
     compileOnly(libs.org.spigotmc.spigot.api)
+    compileOnly("me.clip:placeholderapi:2.11.6")
 }
 
 group = "ru.avenux"
-version = "2.1"
+version = "2.2"
 description = "flyswitcher"
 tasks.withType<JavaCompile>().configureEach {
     options.release.set(8)

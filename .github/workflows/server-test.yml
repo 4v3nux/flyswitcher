@@ -3,12 +3,26 @@ name: Server test
 on:
   workflow_dispatch:
   push:
-    paths: [.github/workflows/server-test.yml]
+    paths: ["src/**", pom.xml, .github/workflows/server-test.yml]
 
 env:
   UA: "flyswitcher-ci/2.1 (https://github.com/4v3nux/flyswitcher)"
 
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: mvn -B package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flyswitcher
+          path: target/flyswitcher-*.jar
+
   versions:
     runs-on: ubuntu-latest
     outputs:
@@ -25,7 +39,7 @@ jobs:
                                elif n < [26] then 21 else 25 end)}]}' paper.json)" >> "$GITHUB_OUTPUT"
 
   boot:
-    needs: versions
+    needs: [build, versions]
     name: "Paper ${{ matrix.mc }}"
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -34,18 +48,18 @@ jobs:
       max-parallel: 10
       matrix: ${{ fromJSON(needs.versions.outputs.matrix) }}
     steps:
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: ${{ matrix.java }}
-      - name: Start the server with the plugin from Modrinth
+      - uses: actions/download-artifact@v4
+        with:
+          name: flyswitcher
+          path: plugins
+      - name: Start the server with the plugin
         env:
           MC: ${{ matrix.mc }}
         run: |
-          mkdir plugins
-          JAR=$(curl -fsSL -A "$UA" https://api.modrinth.com/v2/project/flyswitcher/version | jq -r '.[0].files[0].url')
-          echo "Plugin: $JAR"
-          curl -fsSL -A "$UA" -o plugins/flyswitcher.jar "$JAR"
           URL=$(curl -fsSL -A "$UA" "https://fill.papermc.io/v3/projects/paper/versions/$MC/builds" \
             | jq -r '(map(select(.channel == "STABLE")) + .)[0].downloads."server:default".url')
           curl -fsSL -A "$UA" -o paper.jar "$URL"
@@ -65,12 +79,16 @@ jobs:
           done
           grep -q 'Done (' server.log || fail "server did not start in time"
           echo "flyon" >&3
+          echo "flylist" >&3
+          echo "flyreload" >&3
           sleep 5
           echo "stop" >&3
           for _ in $(seq 60); do kill -0 $PID 2>/dev/null || break; sleep 1; done
 
           grep -q 'Plugin enabled! By Avenux' server.log || fail "plugin was not enabled"
           grep -q 'Only players can use this command' server.log || fail "command does not work"
+          grep -q 'Nobody is flying' server.log || fail "flylist does not work"
+          grep -q 'Config reloaded' server.log || fail "flyreload does not work"
           if grep -Eq 'Could not load .*flyswitcher|Error occurred while (en|dis)abling flyswitcher|at ru\.avenux' server.log; then
             fail "plugin errors in the log"
           fi

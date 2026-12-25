@@ -1,21 +1,52 @@
 name: flyswitcher
-version: '2.1'
+version: '2.2'
 author: Avenux
 website: https://modrinth.com/plugin/flyswitcher
 description: Turns fly on or off.
 main: ru.avenux.flyswitcher.FlySwitcher
 api-version: '1.14'
+softdepend: [PlaceholderAPI, LuckPerms]
 commands:
   flyon:
     description: Turn fly on
-    usage: /flyon
+    usage: /flyon [player] [time]
   flyoff:
     description: Turn fly off
-    usage: /flyoff
+    usage: /flyoff [player]
+  flyspeed:
+    description: Set fly speed
+    usage: /flyspeed <1-10> [player]
+  flystatus:
+    description: Show fly status
+    usage: /flystatus [player]
+  flylist:
+    description: List flying players
+    usage: /flylist
+  flyreload:
+    description: Reload the config
+    usage: /flyreload
   survivalmode:
     description: Go back to survival mode or get unstuck from fly
     usage: /survivalmode
 permissions:
   fly.avenux:
-    description: Allows /flyon, /flyoff and full /survivalmode
+    description: /flyon, /flyoff and full /survivalmode
     default: op
+  fly.avenux.others:
+    description: Manage the flight of other players
+    default: op
+  fly.avenux.speed:
+    description: /flyspeed
+    default: op
+  fly.avenux.list:
+    description: /flylist
+    default: op
+  fly.avenux.reload:
+    description: /flyreload
+    default: op
+  fly.avenux.bypass.combat:
+    description: Keep flying in combat
+    default: false
+  fly.avenux.bypass.worlds:
+    description: Fly in disabled worlds
+    default: false

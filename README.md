@@ -1,29 +1,49 @@
 ![FlySwitcher](assets/banner.png)
 
-# FlySwitcher
-**A plugin that lets you turn fly on or off, and that's it. Nothing else.**
+![Minecraft](https://img.shields.io/badge/Minecraft-1.14--26.3-3ecf52) ![Downloads](https://img.shields.io/modrinth/dt/flyswitcher?label=Modrinth%20downloads&color=3ecf52) ![License](https://img.shields.io/badge/license-MIT-blue)
 
-For servers where players need flight regardless of the game mode.
+# FlySwitcher
+**Fly on. Fly off. Now with everything your server needs around it.**
+
+> **New in 2.2:** temporary flight, giving flight to other players, fly speed, combat lock, flight trails and more.
+
+## Quick start
+1. Drop the jar into `plugins/` and restart the server
+2. Type `/flyon` to take off
+3. Reward a player: `/flyon Steve 10m`
 
 ## Commands
-| Command | What it does | Who can use it |
+| Command | What it does | Permission |
 |---|---|---|
-| `/flyon` | Turns flight on | `fly.avenux` |
-| `/flyoff` | Turns flight off | `fly.avenux` |
-| `/survivalmode` | With permission: switches to survival and turns flight off. Without: turns off stuck flight, or leaves creative mode | everyone |
+| `/flyon`, `/flyoff` | Your own flight | `fly.avenux` |
+| `/flyon <player> [time]` | Give flight, for example `10m` or `1h30m` | `fly.avenux.others` |
+| `/flyoff <player>` | Take flight away | `fly.avenux.others` |
+| `/flyspeed <1-10> [player]` | Fly speed | `fly.avenux.speed` |
+| `/flystatus [player]` | Status and time left | everyone (others: `fly.avenux.others`) |
+| `/flylist` | Who is flying | `fly.avenux.list` |
+| `/flyreload` | Reload the config | `fly.avenux.reload` |
+| `/survivalmode` | Back to survival, or get unstuck | everyone |
 
-`fly.avenux` is given to operators by default.
+Permissions are for operators by default. `fly.avenux.bypass.combat` and `fly.avenux.bypass.worlds` are given to nobody by default. Given flight works even without `fly.avenux`.
 
-## Details
-- Flight stays on after rejoin, respawn, world change and game mode change
-- No fall damage right after you turn flight off in the air
-- Spectators can't be dropped into the void
-- No setup: drop the jar into `plugins/` and restart
+## Features
+- Temporary flight with a warning before it ends
+- No flight in combat and in disabled worlds
+- Sounds, particles and a flight trail
+- Action bar notices, all messages editable in `config.yml`
+- PlaceholderAPI: `%flyswitcher_status%`, `%flyswitcher_time%`, `%flyswitcher_speed%`
+- Works with LuckPerms and other permission plugins, including temporary permissions
 
-[Download on Modrinth](https://modrinth.com/plugin/flyswitcher) · MIT license
+## LuckPerms
+```
+/lp group vip permission set fly.avenux true
+/lp user Steve permission settemp fly.avenux true 1h
+```
 
 ## Compatibility
 Minecraft 1.14 and newer. Paper, Spigot, Bukkit, Purpur. Folia is not supported.
 
+[Download on Modrinth](https://modrinth.com/plugin/flyswitcher) · MIT license
+
 ## Building
-`mvn package` builds `target/flyswitcher-2.1.jar`.
+`mvn package` builds `target/flyswitcher-2.2.jar`.
