@@ -21,7 +21,7 @@ jobs:
             def n: split(".") | map(tonumber);
             {include: [.versions[][] | select(test("^[0-9.]+$"))
               | select(n >= [1,14] and n < [26,4])
-              | {mc: ., java: (if n < [1,17] then 11 elif n < [1,20,5] then 17
+              | {mc: ., java: (if . == "1.17" then 16 elif n < [1,17] then 11 elif n < [1,20,5] then 17
                                elif n < [26] then 21 else 25 end)}]}' paper.json)" >> "$GITHUB_OUTPUT"
 
   boot:
